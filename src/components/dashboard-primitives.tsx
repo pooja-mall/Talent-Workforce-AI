@@ -24,27 +24,24 @@ export const CHART_MONO = [
 ];
 
 export const tooltipStyle = {
-  background: "color-mix(in oklab, var(--popover) 92%, transparent)",
-  border: "1px solid color-mix(in oklab, var(--border) 90%, transparent)",
-  borderRadius: 12,
-  color: "var(--popover-foreground)",
-  fontSize: 12,
-  boxShadow: "var(--shadow-elegant)",
-  padding: "10px 12px",
-  backdropFilter: "blur(12px)",
+  background: "hsl(var(--background))",
+  border: "1px solid hsl(var(--border))",
+  borderRadius: "12px",
+  color: "hsl(var(--foreground))",
+  boxShadow: "0 8px 30px rgba(0,0,0,0.15)",
 };
 
 export const tooltipLabelStyle = {
-  color: "var(--muted-foreground)",
   fontSize: 11,
   fontWeight: 600,
   textTransform: "uppercase" as const,
   letterSpacing: "0.08em",
   marginBottom: 4,
+  color: "hsl(var(--foreground))",
 };
 
 export const tooltipItemStyle = {
-  color: "var(--popover-foreground)",
+  color: "hsl(var(--foreground))",
   fontSize: 12,
   padding: "2px 0",
 };
