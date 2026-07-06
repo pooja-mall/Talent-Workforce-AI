@@ -36,7 +36,6 @@ import { ChartCard } from "@/components/chart-card";
 import {
   CHART,
   CHART_MONO,
-  tooltipStyle,
   tooltipLabelStyle,
   tooltipItemStyle,
   axisTick,
@@ -51,6 +50,7 @@ import {
   attritionTrendByTenure,
   generateInsights,
 } from "@/lib/data";
+import { ChartTooltip } from "@/components/ChartTooltip";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -220,7 +220,7 @@ function ExecutiveDashboard() {
                 <XAxis dataKey="month" tick={axisTick} tickLine={false} axisLine={false} tickMargin={8} />
                 <YAxis tick={axisTick} tickLine={false} axisLine={false} tickFormatter={formatCompact} width={48} />
                 <Tooltip
-                  contentStyle={tooltipStyle}
+                  content={<ChartTooltip />}
                   labelStyle={tooltipLabelStyle}
                   itemStyle={tooltipItemStyle}
                   cursor={{ stroke: "var(--primary)", strokeOpacity: 0.2, strokeWidth: 1.5 }}
@@ -245,7 +245,7 @@ function ExecutiveDashboard() {
                 <XAxis dataKey="period" tick={axisTick} tickLine={false} axisLine={false} tickMargin={8} />
                 <YAxis tick={axisTick} tickLine={false} axisLine={false} unit="%" width={40} />
                 <Tooltip
-                  contentStyle={tooltipStyle}
+                  content={<ChartTooltip />}
                   labelStyle={tooltipLabelStyle}
                   itemStyle={tooltipItemStyle}
                   formatter={(v: number) => v.toFixed(1) + "%"}
@@ -276,7 +276,7 @@ function ExecutiveDashboard() {
                 <XAxis type="number" tick={axisTick} tickLine={false} axisLine={false} unit="%" />
                 <YAxis type="category" dataKey="name" tick={axisTick} tickLine={false} axisLine={false} width={150} />
                 <Tooltip
-                  contentStyle={tooltipStyle}
+                  content={<ChartTooltip />}
                   labelStyle={tooltipLabelStyle}
                   itemStyle={tooltipItemStyle}
                   cursor={{ fill: "var(--muted)", opacity: 0.25 }}
@@ -303,7 +303,7 @@ function ExecutiveDashboard() {
                 <XAxis type="number" tick={axisTick} tickLine={false} axisLine={false} tickFormatter={formatCompact} />
                 <YAxis type="category" dataKey="name" tick={axisTick} tickLine={false} axisLine={false} width={150} />
                 <Tooltip
-                  contentStyle={tooltipStyle}
+                  content={<ChartTooltip />}
                   labelStyle={tooltipLabelStyle}
                   itemStyle={tooltipItemStyle}
                   cursor={{ fill: "var(--muted)", opacity: 0.25 }}

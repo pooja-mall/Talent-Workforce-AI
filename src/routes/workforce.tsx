@@ -19,7 +19,7 @@ import {
 } from "recharts";
 import { AppShell } from "@/components/app-shell";
 import { ChartCard } from "@/components/chart-card";
-import { CHART, tooltipStyle, SectionTitle } from "@/components/dashboard-primitives";
+import { CHART, SectionTitle } from "@/components/dashboard-primitives";
 import {
   Select,
   SelectContent,
@@ -42,6 +42,7 @@ import {
   yearsAtCompanyDist,
   avg,
 } from "@/lib/data";
+import { ChartTooltip } from "@/components/ChartTooltip";
 import { Filter, RotateCcw, Users, TrendingDown, DollarSign, Clock } from "lucide-react";
 
 export const Route = createFileRoute("/workforce")({
@@ -171,7 +172,7 @@ function WorkforcePage() {
               <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" opacity={0.5} horizontal={false} />
               <XAxis type="number" stroke="var(--muted-foreground)" fontSize={11} tickLine={false} axisLine={false} unit="%" />
               <YAxis type="category" dataKey="name" stroke="var(--muted-foreground)" fontSize={11} tickLine={false} axisLine={false} width={130} />
-              <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "var(--muted)", opacity: 0.3 }} />
+              <Tooltip content={<ChartTooltip />} cursor={{ fill: "var(--muted)", opacity: 0.3 }} />
               <Bar dataKey="attritionRate" name="Attrition %" radius={[0, 8, 8, 0]}>
                 {deptData.map((_, i) => (
                   <Cell key={i} fill={CHART[i % CHART.length]} />
@@ -187,7 +188,7 @@ function WorkforcePage() {
               <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" opacity={0.5} horizontal={false} />
               <XAxis type="number" stroke="var(--muted-foreground)" fontSize={11} tickLine={false} axisLine={false} unit="%" />
               <YAxis type="category" dataKey="name" stroke="var(--muted-foreground)" fontSize={11} tickLine={false} axisLine={false} width={150} />
-              <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "var(--muted)", opacity: 0.3 }} />
+              <Tooltip content={<ChartTooltip />} cursor={{ fill: "var(--muted)", opacity: 0.3 }} />
               <Bar dataKey="attritionRate" name="Attrition %" radius={[0, 8, 8, 0]}>
                 {roleData.map((_, i) => (
                   <Cell key={i} fill={CHART[i % CHART.length]} />
@@ -203,7 +204,7 @@ function WorkforcePage() {
               <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" opacity={0.5} />
               <XAxis dataKey="name" stroke="var(--muted-foreground)" fontSize={11} tickLine={false} axisLine={false} />
               <YAxis stroke="var(--muted-foreground)" fontSize={11} tickLine={false} axisLine={false} />
-              <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "var(--muted)", opacity: 0.3 }} />
+              <Tooltip content={<ChartTooltip />} cursor={{ fill: "var(--muted)", opacity: 0.3 }} />
               <Legend wrapperStyle={{ fontSize: 11 }} iconType="circle" />
               <Bar dataKey="employees" name="Employees" fill="var(--chart-1)" radius={[8, 8, 0, 0]} />
               <Bar dataKey="attrited" name="Attrited" fill="var(--chart-3)" radius={[8, 8, 0, 0]} />
@@ -217,7 +218,7 @@ function WorkforcePage() {
               <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" opacity={0.5} />
               <XAxis dataKey="name" stroke="var(--muted-foreground)" fontSize={10} tickLine={false} axisLine={false} angle={-15} textAnchor="end" height={60} interval={0} />
               <YAxis stroke="var(--muted-foreground)" fontSize={11} tickLine={false} axisLine={false} unit="%" />
-              <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "var(--muted)", opacity: 0.3 }} />
+              <Tooltip content={<ChartTooltip />} cursor={{ fill: "var(--muted)", opacity: 0.3 }} />
               <Bar dataKey="attritionRate" name="Attrition %" radius={[8, 8, 0, 0]}>
                 {eduData.map((_, i) => (
                   <Cell key={i} fill={CHART[i % CHART.length]} />
@@ -233,7 +234,7 @@ function WorkforcePage() {
               <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" opacity={0.5} />
               <XAxis dataKey="name" stroke="var(--muted-foreground)" fontSize={11} tickLine={false} axisLine={false} />
               <YAxis stroke="var(--muted-foreground)" fontSize={11} tickLine={false} axisLine={false} />
-              <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "var(--muted)", opacity: 0.3 }} />
+              <Tooltip content={<ChartTooltip />} cursor={{ fill: "var(--muted)", opacity: 0.3 }} />
               <Legend wrapperStyle={{ fontSize: 11 }} iconType="circle" />
               <Bar dataKey="employees" name="Employees" fill="var(--chart-1)" radius={[8, 8, 0, 0]} />
               <Bar dataKey="attritionRate" name="Attrition %" fill="var(--chart-3)" radius={[8, 8, 0, 0]} />
@@ -253,7 +254,7 @@ function WorkforcePage() {
               <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" opacity={0.5} />
               <XAxis dataKey="name" stroke="var(--muted-foreground)" fontSize={11} tickLine={false} axisLine={false} />
               <YAxis stroke="var(--muted-foreground)" fontSize={11} tickLine={false} axisLine={false} />
-              <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "var(--muted)", opacity: 0.3 }} />
+              <Tooltip content={<ChartTooltip />} cursor={{ fill: "var(--muted)", opacity: 0.3 }} />
               <Bar dataKey="count" name="Employees" fill="url(#incomeG)" radius={[10, 10, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
@@ -266,7 +267,7 @@ function WorkforcePage() {
               <XAxis dataKey="level" stroke="var(--muted-foreground)" fontSize={11} tickLine={false} axisLine={false} />
               <YAxis yAxisId="l" stroke="var(--muted-foreground)" fontSize={11} tickLine={false} axisLine={false} />
               <YAxis yAxisId="r" orientation="right" stroke="var(--muted-foreground)" fontSize={11} tickLine={false} axisLine={false} unit="%" />
-              <Tooltip contentStyle={tooltipStyle} />
+              <Tooltip content={<ChartTooltip />} />
               <Legend wrapperStyle={{ fontSize: 11 }} iconType="circle" />
               <Bar yAxisId="l" dataKey="employees" name="Employees" fill="var(--chart-1)" radius={[8, 8, 0, 0]} />
               <Line yAxisId="r" type="monotone" dataKey="attritionRate" name="Attrition %" stroke="var(--chart-3)" strokeWidth={3} dot={{ r: 4 }} />
@@ -291,7 +292,7 @@ function WorkforcePage() {
                 wrapperStyle={{ fontSize: 11 }}
                 payload={wlbData.map((w, i) => ({ value: `${w.level} (${w.employees})`, type: "circle", color: CHART[i % CHART.length] }))}
               />
-              <Tooltip contentStyle={tooltipStyle} />
+              <Tooltip content={<ChartTooltip />} />
             </RadialBarChart>
           </ResponsiveContainer>
         </ChartCard>
@@ -303,7 +304,7 @@ function WorkforcePage() {
               <XAxis dataKey="name" stroke="var(--muted-foreground)" fontSize={11} tickLine={false} axisLine={false} />
               <YAxis yAxisId="l" stroke="var(--muted-foreground)" fontSize={11} tickLine={false} axisLine={false} />
               <YAxis yAxisId="r" orientation="right" stroke="var(--muted-foreground)" fontSize={11} tickLine={false} axisLine={false} unit="%" />
-              <Tooltip contentStyle={tooltipStyle} />
+              <Tooltip content={<ChartTooltip />} />
               <Legend wrapperStyle={{ fontSize: 11 }} iconType="circle" />
               <Bar yAxisId="l" dataKey="employees" name="Employees" fill="var(--chart-2)" radius={[8, 8, 0, 0]} />
               <Line yAxisId="r" type="monotone" dataKey="attritionRate" name="Attrition %" stroke="var(--chart-3)" strokeWidth={3} dot={{ r: 4 }} />

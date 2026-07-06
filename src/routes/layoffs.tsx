@@ -20,7 +20,8 @@ import {
 } from "recharts";
 import { AppShell } from "@/components/app-shell";
 import { ChartCard } from "@/components/chart-card";
-import { CHART, tooltipStyle, SectionTitle } from "@/components/dashboard-primitives";
+import { ChartTooltip} from "@/components/ChartTooltip";
+import { CHART,SectionTitle,tooltipLabelStyle,tooltipItemStyle} from "@/components/dashboard-primitives";
 import {
   Select,
   SelectContent,
@@ -157,7 +158,7 @@ function LayoffsPage() {
               <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" opacity={0.5} horizontal={false} />
               <XAxis type="number" stroke="var(--muted-foreground)" fontSize={11} tickLine={false} axisLine={false} />
               <YAxis type="category" dataKey="name" stroke="var(--muted-foreground)" fontSize={11} tickLine={false} axisLine={false} width={130} />
-              <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "var(--muted)", opacity: 0.3 }} />
+              <Tooltip content={<ChartTooltip />} cursor={{ fill: "var(--muted)", opacity: 0.3 }} />
               <Bar dataKey="jobs" name="Jobs cut" radius={[0, 8, 8, 0]}>
                 {byCompany.map((d, i) => (
                   <Cell key={i} fill={d.ai ? "var(--chart-3)" : "var(--chart-1)"} />
@@ -183,7 +184,10 @@ function LayoffsPage() {
                   <Cell key={i} fill={CHART[i % CHART.length]} stroke="var(--card)" strokeWidth={2} />
                 ))}
               </Pie>
-              <Tooltip contentStyle={tooltipStyle} />
+              <Tooltip content={<ChartTooltip />}
+  labelStyle={tooltipLabelStyle}
+  itemStyle={tooltipItemStyle}
+/>
               <Legend wrapperStyle={{ fontSize: 11 }} iconType="circle" />
             </PieChart>
           </ResponsiveContainer>
@@ -195,7 +199,7 @@ function LayoffsPage() {
               <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" opacity={0.5} horizontal={false} />
               <XAxis type="number" stroke="var(--muted-foreground)" fontSize={11} tickLine={false} axisLine={false} />
               <YAxis type="category" dataKey="name" stroke="var(--muted-foreground)" fontSize={11} tickLine={false} axisLine={false} width={140} />
-              <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "var(--muted)", opacity: 0.3 }} />
+              <Tooltip content={<ChartTooltip />} cursor={{ fill: "var(--muted)", opacity: 0.3 }} />
               <Bar dataKey="jobs" radius={[0, 8, 8, 0]}>
                 {bySector.map((_, i) => (
                   <Cell key={i} fill={CHART[i % CHART.length]} />
@@ -211,7 +215,7 @@ function LayoffsPage() {
               <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" opacity={0.5} horizontal={false} />
               <XAxis type="number" stroke="var(--muted-foreground)" fontSize={11} tickLine={false} axisLine={false} />
               <YAxis type="category" dataKey="name" stroke="var(--muted-foreground)" fontSize={11} tickLine={false} axisLine={false} width={110} />
-              <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "var(--muted)", opacity: 0.3 }} />
+              <Tooltip content={<ChartTooltip />} cursor={{ fill: "var(--muted)", opacity: 0.3 }} />
               <Bar dataKey="jobs" fill="var(--chart-2)" radius={[0, 8, 8, 0]} />
             </BarChart>
           </ResponsiveContainer>
@@ -233,7 +237,7 @@ function LayoffsPage() {
               <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" opacity={0.5} />
               <XAxis dataKey="month" stroke="var(--muted-foreground)" fontSize={11} tickLine={false} axisLine={false} />
               <YAxis stroke="var(--muted-foreground)" fontSize={11} tickLine={false} axisLine={false} />
-              <Tooltip contentStyle={tooltipStyle} />
+              <Tooltip content={<ChartTooltip />} />
               <Legend wrapperStyle={{ fontSize: 11 }} iconType="circle" />
               <Area type="monotone" dataKey="jobs" name="Total cuts" stroke="var(--chart-1)" strokeWidth={2.5} fill="url(#tJobs)" />
               <Area type="monotone" dataKey="aiJobs" name="AI-cited" stroke="var(--chart-3)" strokeWidth={2} fill="url(#tAi)" />
@@ -267,7 +271,7 @@ function LayoffsPage() {
               />
               <ZAxis type="number" range={[80, 400]} />
               <Tooltip
-                contentStyle={tooltipStyle}
+                content={<ChartTooltip />}
                 cursor={{ strokeDasharray: "3 3" }}
                 formatter={(v: number, n: string) => [n === "jobs" ? v.toLocaleString() : "$" + v + "B", n === "jobs" ? "Jobs cut" : "AI invest"]}
                 labelFormatter={() => ""}
@@ -275,7 +279,7 @@ function LayoffsPage() {
                   if (!payload || !payload.length) return null;
                   const d = payload[0].payload as { company: string; investment: number; jobs: number; sector: string };
                   return (
-                    <div style={tooltipStyle}>
+                    <div style={{ background: "var(--card)", border: "1px solid var(--border)", borderRadius: 8, padding: 10, fontSize: 12, color: "var(--foreground)" }}>
                       <div className="font-semibold text-foreground">{d.company}</div>
                       <div className="text-[11px] text-muted-foreground">{d.sector}</div>
                       <div className="mt-1 text-xs">AI: ${d.investment}B · Cut: {d.jobs.toLocaleString()}</div>
@@ -298,7 +302,7 @@ function LayoffsPage() {
               <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" opacity={0.5} horizontal={false} />
               <XAxis type="number" stroke="var(--muted-foreground)" fontSize={11} tickLine={false} axisLine={false} />
               <YAxis type="category" dataKey="name" stroke="var(--muted-foreground)" fontSize={11} tickLine={false} axisLine={false} width={110} />
-              <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "var(--muted)", opacity: 0.3 }} />
+              <Tooltip content={<ChartTooltip />} cursor={{ fill: "var(--muted)", opacity: 0.3 }} />
               <Legend wrapperStyle={{ fontSize: 11 }} iconType="circle" />
               <Bar dataKey="events" name="Events" fill="var(--chart-2)" radius={[0, 8, 8, 0]} />
             </BarChart>
@@ -327,7 +331,7 @@ function LayoffsPage() {
               <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" opacity={0.5} horizontal={false} />
               <XAxis type="number" stroke="var(--muted-foreground)" fontSize={11} tickLine={false} axisLine={false} />
               <YAxis type="category" dataKey="name" stroke="var(--muted-foreground)" fontSize={11} tickLine={false} axisLine={false} width={140} />
-              <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "var(--muted)", opacity: 0.3 }} />
+              <Tooltip content={<ChartTooltip />} cursor={{ fill: "var(--muted)", opacity: 0.3 }} />
               <Bar dataKey="jobs" name="Jobs cut" fill="var(--chart-3)" radius={[0, 8, 8, 0]} />
             </BarChart>
           </ResponsiveContainer>
@@ -339,7 +343,7 @@ function LayoffsPage() {
               <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" opacity={0.5} horizontal={false} />
               <XAxis type="number" stroke="var(--muted-foreground)" fontSize={11} tickLine={false} axisLine={false} />
               <YAxis type="category" dataKey="name" stroke="var(--muted-foreground)" fontSize={11} tickLine={false} axisLine={false} width={140} />
-              <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "var(--muted)", opacity: 0.3 }} />
+              <Tooltip content={<ChartTooltip />} cursor={{ fill: "var(--muted)", opacity: 0.3 }} />
               <Bar dataKey="mentions" name="Mentions" fill="var(--chart-4)" radius={[0, 8, 8, 0]} />
             </BarChart>
           </ResponsiveContainer>

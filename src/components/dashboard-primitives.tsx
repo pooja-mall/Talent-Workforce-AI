@@ -23,27 +23,28 @@ export const CHART_MONO = [
   "color-mix(in oklab, var(--primary) 20%, transparent)",
 ];
 
+// ------------------------------------------------------------------
+// Shared chart styling
+// ------------------------------------------------------------------
+
 export const tooltipStyle = {
-  background: "hsl(var(--background))",
+  backgroundColor: "hsl(var(--popover))",
   border: "1px solid hsl(var(--border))",
   borderRadius: "12px",
-  color: "hsl(var(--foreground))",
-  boxShadow: "0 8px 30px rgba(0,0,0,0.15)",
+  boxShadow: "0 10px 30px rgba(0,0,0,.20)",
+  padding: "10px 14px",
 };
 
 export const tooltipLabelStyle = {
-  fontSize: 11,
-  fontWeight: 600,
-  textTransform: "uppercase" as const,
-  letterSpacing: "0.08em",
-  marginBottom: 4,
-  color: "hsl(var(--foreground))",
+  color: "hsl(var(--popover-foreground))",
+  fontSize: 14,
+  fontWeight: 700,
 };
 
 export const tooltipItemStyle = {
-  color: "hsl(var(--foreground))",
-  fontSize: 12,
-  padding: "2px 0",
+  color: "hsl(var(--popover-foreground))",
+  fontSize: 13,
+  fontWeight: 500,
 };
 
 export const axisTick = {
