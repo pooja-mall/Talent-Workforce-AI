@@ -50,7 +50,7 @@ import {
   attritionTrendByTenure,
   generateInsights,
 } from "@/lib/data";
-import { ChartTooltip } from "@/components/ChartTooltip";
+import { ChartTooltip } from "@/components/ChartToolTip";
 
 export const Route = createFileRoute("/")({
   head: () => ({

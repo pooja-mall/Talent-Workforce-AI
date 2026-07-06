@@ -42,7 +42,7 @@ import {
   yearsAtCompanyDist,
   avg,
 } from "@/lib/data";
-import { ChartTooltip } from "@/components/ChartTooltip";
+import { ChartTooltip } from "@/components/ChartToolTip";
 import { Filter, RotateCcw, Users, TrendingDown, DollarSign, Clock } from "lucide-react";
 
 export const Route = createFileRoute("/workforce")({

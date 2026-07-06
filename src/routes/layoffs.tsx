@@ -20,7 +20,7 @@ import {
 } from "recharts";
 import { AppShell } from "@/components/app-shell";
 import { ChartCard } from "@/components/chart-card";
-import { ChartTooltip} from "@/components/ChartTooltip";
+import { ChartTooltip} from "@/components/ChartToolTip";
 import { CHART,SectionTitle,tooltipLabelStyle,tooltipItemStyle} from "@/components/dashboard-primitives";
 import {
   Select,
